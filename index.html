@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Quiet Client Acquisition System</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0A0A08;
+    --surface: #111110;
+    --gold: #C9A84C;
+    --gold-dim: #7A6030;
+    --cream: #E8E0D0;
+    --muted: #6B6459;
+    --border: #222220;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 24px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+
+  /* Top ornament */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 56px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards;
+  }
+  .topbar-line { flex: 1; height: 0.5px; background: var(--border); }
+  .topbar-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 0 20px;
+  }
+
+  /* Hero */
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.15s forwards;
+  }
+
+  .headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 8vw, 68px);
+    font-weight: 300;
+    line-height: 1.08;
+    color: var(--cream);
+    text-align: center;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.25s forwards;
+  }
+  .headline em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .subheadline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(17px, 3vw, 22px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.35s forwards;
+  }
+
+  /* Form box */
+  .form-section {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.45s forwards;
+  }
+  .form-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+  }
+
+  .form-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 300;
+    color: var(--cream);
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .form-subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .brevo-form-wrap {
+    width: 100%;
+    overflow: hidden;
+  }
+  .brevo-form-wrap iframe {
+    width: 100% !important;
+    max-width: 100% !important;
+    border: none;
+    display: block;
+  }
+
+  .privacy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .privacy-text { font-size: 11px; color: #3A3830; letter-spacing: 0.04em; }
+  .privacy-dot { width: 3px; height: 3px; border-radius: 50%; background: #3A3830; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.65s forwards;
+  }
+  .footer-text { font-size: 11px; color: #333330; letter-spacing: 0.06em; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 500px) {
+    .form-section { padding: 28px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="topbar">
+    <div class="topbar-line"></div>
+    <span class="topbar-label">Free Email Course</span>
+    <div class="topbar-line"></div>
+  </div>
+
+  <p class="eyebrow">For consultants, coaches & service providers</p>
+
+  <h1 class="headline">The <em>Quiet</em> Client<br>Acquisition System</h1>
+
+  <p class="subheadline">Get clients without cold outreach, ads, or posting every day</p>
+
+  <div class="form-section">
+    <h2 class="form-title">Start your free course today</h2>
+    <p class="form-subtitle">Your first lesson arrives the moment you subscribe</p>
+    <div class="brevo-form-wrap">
+      <iframe width="540" height="305" src="https://a737974f.sibforms.com/serve/MUIFAErGzkgm-quvCcrn_9LLOjzCOMUhfRifiF9MJifmOOOiPmZ02wi8lecYgn7XV2K4WvI9L4c-B8ye4-gCuNJXSOlCZC-1TRcRVOdzUjZOLxQAHITa3Fh6ua4OB-BcXMhA7oUOpmkCNXKfCkP4eCDNcbqwUZOd7DgTlCtP0Ff1OcFH64vYsg0T5kN17nVgWFcawmnX2TA_ahnRuQ==" frameborder="0" scrolling="auto" allowfullscreen style="display: block;margin-left: auto;margin-right: auto;max-width: 100%;"></iframe>
+    </div>
+    <div class="privacy">
+      <span class="privacy-text">100% free</span>
+      <div class="privacy-dot"></div>
+      <span class="privacy-text">No spam, ever</span>
+      <div class="privacy-dot"></div>
+      <span class="privacy-text">Unsubscribe anytime</span>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="footer-text">© 2026 Aryan &nbsp;·&nbsp; All rights reserved</span>
+  </div>
+
+</div>
+</body>
+</html>
